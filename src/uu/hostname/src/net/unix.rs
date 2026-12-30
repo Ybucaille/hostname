@@ -94,8 +94,9 @@ pub(crate) fn domain_name() -> UResult<Option<CString>> {
             // else an error happened because a bigger buffer is needed.
         } else if let Some(index) = buffer.iter().position(|&b| b == 0_u8) {
             buffer.truncate(index + 1);
-            break Ok((buffer != c"(none)".to_bytes_with_nul())
-                .then(|| unsafe { CString::from_vec_with_nul_unchecked(buffer) }));
+            // An unset name is "(none)" on Linux and empty on macOS.
+            let is_set = buffer != c"(none)".to_bytes_with_nul() && buffer != [0_u8];
+            break Ok(is_set.then(|| unsafe { CString::from_vec_with_nul_unchecked(buffer) }));
         }
         // else truncation happened because a bigger buffer is needed.
 
