@@ -187,16 +187,7 @@ hostname {-V|--version}";
         )
         .group(
             ArgGroup::new("get-group")
-                .args([
-                    options::ALIAS,
-                    options::DOMAIN,
-                    options::FQDN,
-                    options::ALL_FQDNS,
-                    options::IP_ADDRESS,
-                    options::ALL_IP_ADDRESSES,
-                    options::SHORT,
-                    options::NIS,
-                ])
+                .args(DISPLAY_OPTIONS)
                 .multiple(true)
                 .conflicts_with("set-group"),
         )
